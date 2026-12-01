@@ -12,3 +12,7 @@ Standalone Lean 4 (`v4.35.0-rc2`) formalization of Alaoglu–Erdős (1944), matc
 
 - Leon Alaoglu and Paul Erdős (1944), *On highly composite and similar numbers*, Trans. Amer. Math. Soc. 56, 448–469, DOI: `10.1090/S0002-9947-1944-0011087-2`.
 - Statement source: `google-deepmind/formal-conjectures`, `FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean`.
+
+## Development & Verification
+- **Production:** Under human maintainer direction (`Eonwoo Yoo`), the AI coding agent (`AI-assisted Lean 4 formalization (gemini-4-neon)`) drafted the original Lean 4 proof modules and packaging from the cited mathematical sources and pinned upstream statements.
+- **Self-assessment:** The maintainer (`Eonwoo Yoo`) audited statement and definition fidelity, Mathlib-only source originality, `0 sorry` outside `Challenge.lean`, standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and independent verification via `lake build`, `leanchecker`, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.

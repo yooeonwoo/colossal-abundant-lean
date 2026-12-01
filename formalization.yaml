@@ -1,112 +1,90 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Infinitude of Colossally Abundant Numbers (Alaoglu-Erdos 1944) in Lean 4"
-  description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization proving that infinitely many
-    integers are colossally abundant (maximize sigma_1(k) / k^(1 + eps) for some eps > 0).
-    Matches ColossallyAbundantNumber.infinite_colossallyAbundant from
-    google-deepmind/formal-conjectures verbatim.
+  name: Infinitude of Colossally Abundant Numbers (Alaoglu-Erdos 1944) in Lean 4
+  description: A complete, sorry-free Lean 4 / Mathlib formalization proving that infinitely many integers
+    are colossally abundant (maximize sigma_1(k) / k^(1 + eps) for some eps > 0). Matches ColossallyAbundantNumber.infinite_colossallyAbundant
+    from google-deepmind/formal-conjectures verbatim.
   authors:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-  license: "Apache-2.0"
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-
+  - Eonwoo Yoo (yooeonwoo)
 classification:
-  arxiv: ["math.NT"]
-  msc2020: ["11A25", "11N56"]
-
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+  - 11N56
 sources:
-  - title: "On highly composite and similar numbers"
-    authors:
-      - "Leon Alaoglu"
-      - "Paul Erdos"
-    id: "doi:10.1090/S0002-9947-1944-0011087-2"
-    type: "paper"
-    location: "https://doi.org/10.1090/S0002-9947-1944-0011087-2"
-    relationship: "independently-proves"
-    note: >-
-      Transactions of the American Mathematical Society 56 (1944), 448-469. Introduces
-      colossally abundant numbers and establishes that infinitely many exist. This Lean 4
-      formalization proves infinitude directly: a multiplicative prime-power bound yields
-      sigma_1(k) / k <= C * k^delta for every delta > 0, ensuring a global maximizer of
-      sigma_1(k) / k^(1 + eps) exists for every eps > 0; Oresme's harmonic lower bound on
-      sigma_1(m!) / m! provides arbitrarily large ratios N = (2^t)!, and choosing an explicit
-      small eps > 0 forces any global maximizer n to exceed any prescribed threshold M.
-    license: "unknown"
-    author_endorsement: "not-contacted"
-
+- title: On highly composite and similar numbers
+  authors:
+  - Leon Alaoglu
+  - Paul Erdos
+  id: doi:10.1090/S0002-9947-1944-0011087-2
+  type: paper
+  location: https://doi.org/10.1090/S0002-9947-1944-0011087-2
+  relationship: independently-proves
+  note: 'Transactions of the American Mathematical Society 56 (1944), 448-469. Introduces colossally abundant
+    numbers and establishes that infinitely many exist. This Lean 4 formalization proves infinitude directly:
+    a multiplicative prime-power bound yields sigma_1(k) / k <= C * k^delta for every delta > 0, ensuring
+    a global maximizer of sigma_1(k) / k^(1 + eps) exists for every eps > 0; Oresme''s harmonic lower
+    bound on sigma_1(m!) / m! provides arbitrarily large ratios N = (2^t)!, and choosing an explicit small
+    eps > 0 forces any global maximizer n to exceed any prescribed threshold M.'
+  license: unknown
+  author_endorsement: not-contacted
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean"
-    relationship: "builds-on"
-    note: >-
-      The theorem declaration ColossallyAbundantNumber.infinite_colossallyAbundant and
-      definition IsColossallyAbundant match google-deepmind/formal-conjectures commit
-      f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean
+  relationship: builds-on
+  note: The theorem declaration ColossallyAbundantNumber.infinite_colossallyAbundant and definition IsColossallyAbundant
+    match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
 status:
-  scope: >-
-    Proves ColossallyAbundantNumber.infinite_colossallyAbundant unconditionally without sorry,
-    native_decide, or custom axioms.
+  scope: Proves ColossallyAbundantNumber.infinite_colossallyAbundant unconditionally without sorry, native_decide,
+    or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gemini-4-neon"]
-      framework: "AI-assisted Lean 4 formalization"
-      tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized
-        the 392-line proof from scratch; coordination, originality audit, Lean 4.35.0-rc2
-        packaging, and independent verification by Eonwoo Yoo with Gemini 4 Neon.
-      cost:
-        wall_time: "completed on 2026-11-29"
-        spend_usd: "subscription-based"
-        hardware: "Apple Silicon Mac and GitHub Actions"
-      prompting_notes: >-
-        Human maintainer supplied the upstream Formal Conjectures statement and the
-        multiplicative tail-bound plus factorial harmonic-series outline, enforced strict
-        originality and standard-axiom constraints, and ran independent kernel and comparator
-        verification.
-  spend_usd: "subscription-based"
-  notes: >-
-    Developed with AI assistance under human direction and verified mechanically by Lean 4,
-    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
-
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: AI-assisted Lean 4 formalization
+    tool_setup: 'Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+      392-line proof from scratch; coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent
+      verification by Eonwoo Yoo with Gemini 4 Neon.'
+    cost:
+      wall_time: completed on 2026-11-29
+      spend_usd: subscription-based
+      hardware: Apple Silicon Mac and GitHub Actions
+    prompting_notes: Human maintainer supplied the upstream Formal Conjectures statement and the multiplicative
+      tail-bound plus factorial harmonic-series outline, enforced strict originality and standard-axiom
+      constraints, and ran independent kernel and comparator verification.
+  spend_usd: subscription-based
+  notes: Developed with AI assistance under human direction and verified mechanically by Lean 4, leanchecker,
+    and Palomar Comparator (Lean, NanoDa, and con-ron).
 fidelity:
-  divergences: >-
-    The theorem declaration ColossallyAbundantNumber.infinite_colossallyAbundant and definition
-    IsColossallyAbundant match google-deepmind/formal-conjectures commit
-    f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace and type. No hypotheses were
-    added, strengthened, or weakened.
-
+  divergences: The theorem declaration ColossallyAbundantNumber.infinite_colossallyAbundant and definition
+    IsColossallyAbundant match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+    verbatim in namespace and type. No hypotheses were added, strengthened, or weakened.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
-  notes: >-
-    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
-    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
-
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel checks,
+    leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent
+    human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "ColossallyAbundantNumber"
+  namespace: ColossallyAbundantNumber
   statements:
-    - source: "Alaoglu-Erdos (1944) / FormalConjectures Wikipedia/ColossallyAbundantNumber.lean"
-      lean: "ColossallyAbundantNumber.infinite_colossallyAbundant"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name of
-        ColossallyAbundantNumber.infinite_colossallyAbundant; proved using only
-        [propext, Classical.choice, Quot.sound].
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  - source: Alaoglu-Erdos (1944) / FormalConjectures Wikipedia/ColossallyAbundantNumber.lean
+    lean: ColossallyAbundantNumber.infinite_colossallyAbundant
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name of ColossallyAbundantNumber.infinite_colossallyAbundant;
+      proved using only [propext, Classical.choice, Quot.sound].
+acknowledgements: Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
   from Google DeepMind's Formal Conjectures repository (Apache-2.0).
